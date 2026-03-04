@@ -30,7 +30,7 @@ export default function Home() {
             <PersonCard
               name='Старков Георгий Алексеевич'
               position='iOS-разработчик'
-              status={Status.NOT_LOOKING}
+              status={Status.LOOKING_FOR_WORK}
               photoUrl='/GregorStarkov/GregorStarkovXSmall.jpeg'
               pageUrl='/GregorStarkov'
             />
