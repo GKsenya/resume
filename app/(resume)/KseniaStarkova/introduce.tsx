@@ -2,9 +2,11 @@
 
 import { Anchor, BackgroundImage, Box, Flex, Group, Image, Stack, Text, Title, em, rgba } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
+import { getPeriod, periodFormatter } from 'utils';
 
 export const Introduce = () => {
   const isMobile = useMediaQuery(`(max-width: ${em(767)})`);
+  const age = periodFormatter(getPeriod('1999-05-06'), { yearsOnly: true });
 
   return (
     <Box pos='relative'>
@@ -68,10 +70,13 @@ export const Introduce = () => {
           w={{ base: 'unset', sm: '44vw' }}
         >
           <Group>
-            <Text fw={500} span>
+            <Text
+              fw={500}
+              span
+            >
               Дата рождения
             </Text>
-            <Text fw={300}>06 мая 1999 (26 лет)</Text>
+            <Text fw={300}>{`06 мая 1999 (${age})`}</Text>
           </Group>
           <Group>
             <Text
