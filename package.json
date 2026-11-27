@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@lingui/core": "^5.9.5",
     "@mantine/carousel": "^7.17.0",
     "@mantine/core": "^7.16.2",
     "@mantine/hooks": "^7.16.2",

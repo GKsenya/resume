@@ -1,12 +1,14 @@
-import { Metadata } from "next";
+import { pageMetadata } from "i18n/pageMetadata";
+import { LocalizedPage } from "i18n/provider";
 import { Resume } from "./resume";
 
-export const metadata: Metadata = {
-  title: "Ксения Старкова | Frontend Developer — React, TypeScript",
-  description:
-    "Резюме Ксении Старковой: React, TypeScript, проекты БКС, WHOOSH и Московской биржи. Опыт работы, навыки, образование и контакты.",
-};
+const locale = "ru";
+export const metadata = pageMetadata(locale, "ksenia");
 
-export default function KseniaStarkova3() {
-  return <Resume />;
+export default function KseniaStarkovaPage() {
+  return (
+    <LocalizedPage locale={locale} path="/KseniaStarkova/">
+      <Resume />
+    </LocalizedPage>
+  );
 }

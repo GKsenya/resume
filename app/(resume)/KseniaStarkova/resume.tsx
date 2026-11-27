@@ -1,5 +1,8 @@
 "use client";
 
+import { formatResumePeriod } from "i18n/period";
+import { LanguageSelect, useResumeLocale, useTranslate } from "i18n/provider";
+
 import { Image } from "@mantine/core";
 import {
   IconArrowUpRight,
@@ -10,7 +13,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { getPeriod, periodFormatter } from "utils";
+import { getPeriod } from "utils";
 import { FrontendProjects } from "./experience/frontendProjects";
 import { FullstackProjects } from "./experience/fullstackProjects";
 import { PlatformProject } from "./experience/platformProject";
@@ -24,13 +27,15 @@ const sections = [
   { id: "experience", label: "Опыт" },
   { id: "skills", label: "Навыки" },
   { id: "education", label: "Образование" },
-  { id: "feedback", label: "Отзывы" },
+  { id: "feedback", label: "Рекомендации" },
   { id: "contacts", label: "Контакты" },
 ];
 
 export function Resume() {
-  const experience = periodFormatter(getPeriod("2020-07-06"));
-  const age = periodFormatter(getPeriod("1999-05-06"), { yearsOnly: true });
+  const t = useTranslate();
+  const locale = useResumeLocale();
+  const experience = formatResumePeriod(locale, getPeriod("2020-07-06"));
+  const age = formatResumePeriod(locale, getPeriod("1999-05-06"), true);
   const [activeSection, setActiveSection] = useState("");
   const [compactNavigation, setCompactNavigation] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
@@ -48,10 +53,12 @@ export function Resume() {
     const links = Array.from(navigation.querySelectorAll("a"));
     const updateNavigation = () => {
       const headerStyle = getComputedStyle(header);
+      const gutter = parseFloat(headerStyle.paddingInlineStart);
+      const languageSpace = parseFloat(
+        headerStyle.getPropertyValue("--language-space"),
+      );
       const availableWidth =
-        header.clientWidth -
-        parseFloat(headerStyle.paddingLeft) -
-        parseFloat(headerStyle.paddingRight);
+        header.clientWidth - gutter - Math.max(gutter, languageSpace);
       const linkGap = parseFloat(getComputedStyle(navigation).columnGap);
       const requiredWidth =
         brand.offsetWidth +
@@ -85,9 +92,9 @@ export function Resume() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className={styles.resume} lang="ru">
+    <div className={styles.resume}>
       <a className={styles.skipLink} href="#main">
-        Перейти к содержанию
+        {t("Перейти к содержанию")}
       </a>
       <header
         className={styles.header}
@@ -105,17 +112,22 @@ export function Resume() {
           className={styles.brand}
           ref={brandRef}
           href="#main"
-          aria-label="Ксения Старкова — начало"
+          aria-label={t("Ксения Старкова — начало")}
           onClick={() => setNavigationOpen(false)}
         >
-          Ксения Старкова<span>Frontend-разработчик</span>
+          {t("Ксения Старкова")}
+          <span>{t("Frontend-разработчик")}</span>
         </a>
+        <LanguageSelect
+          className={styles.languageControl}
+          compact={compactNavigation}
+        />
         <button
           type="button"
           ref={menuButtonRef}
           className={styles.menuButton}
           aria-label={
-            navigationOpen ? "Закрыть меню резюме" : "Открыть меню резюме"
+            navigationOpen ? t("Закрыть меню резюме") : t("Открыть меню резюме")
           }
           aria-controls="resume-navigation"
           aria-expanded={navigationOpen}
@@ -132,7 +144,7 @@ export function Resume() {
             className={styles.navigation}
             ref={navigationRef}
             id="resume-navigation"
-            aria-label="Разделы резюме"
+            aria-label={t("Разделы резюме")}
           >
             {sections.map(({ id, label }) => (
               <a
@@ -144,7 +156,7 @@ export function Resume() {
                   setNavigationOpen(false);
                 }}
               >
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
@@ -156,27 +168,28 @@ export function Resume() {
             <div className={styles.portraitFrame}>
               <Image
                 className={styles.portrait}
-                src="/KseniaStarkova/KseniaStarkova.png"
-                alt="Ксения Старкова"
+                src="/portraits/ksenia-studio.webp"
+                alt={t("Ксения Старкова")}
               />
               <span className={styles.portraitCaption}>
-                Новосибирск, Россия
+                {t("Новосибирск, Россия")}
               </span>
             </div>
             <div className={styles.heroCopy}>
               <div className={styles.heroTitle}>
                 <span className={styles.eyebrow}>React · TypeScript</span>
                 <h1 id="name">
-                  Ксения
+                  {t("Ксения")}
                   <br />
-                  Старкова
+                  {t("Старкова")}
                 </h1>
-                <p>Frontend-разработчик</p>
+                <p>{t("Frontend-разработчик")}</p>
               </div>
               <div className={styles.heroSummary}>
                 <p>
-                  Разрабатываю удобные веб-интерфейсы на React и TypeScript.
-                  Помогаю воплощать идеи в работающие цифровые продукты.
+                  {t(
+                    "Разрабатываю удобные веб-интерфейсы на React и TypeScript. Помогаю воплощать идеи в работающие цифровые продукты.",
+                  )}
                 </p>
                 <div className={styles.heroLinks}>
                   <a href="mailto:starkova_k.s@mail.ru">
@@ -193,7 +206,7 @@ export function Resume() {
                   </a>
                   <a href="tel:89133808958">
                     <IconPhone size={18} />
-                    Телефон
+                    {t("Телефон")}
                   </a>
                 </div>
               </div>
@@ -206,36 +219,40 @@ export function Resume() {
           aria-labelledby="about-title"
         >
           <div className={styles.aboutIntro}>
-            <span className={styles.sectionLabel}>ЗНАКОМСТВО</span>
-            <h2 id="about-title">Обо мне</h2>
+            <span className={styles.sectionLabel}>{t("ЗНАКОМСТВО")}</span>
+            <h2 id="about-title">{t("Обо мне")}</h2>
             <p>
-              Frontend-разработчик в ООО «Интабия» с июля 2020 года. Основной
-              стек — React и TypeScript; также есть опыт fullstack-разработки.
+              {t(
+                "Frontend-разработчик в ООО «Интабия» с июля 2020 года. Основной стек — React и TypeScript; также есть опыт fullstack-разработки.",
+              )}
             </p>
           </div>
           <div className={styles.aboutDetails}>
             <dl>
               <div>
-                <dt>Дата рождения</dt>
-                <dd>06 мая 1999 ({age})</dd>
+                <dt>{t("Дата рождения")}</dt>
+                <dd>
+                  {t("06 мая 1999") + " ("}
+                  {age})
+                </dd>
               </div>
               <div>
-                <dt>Гражданство</dt>
-                <dd>Российская Федерация</dd>
+                <dt>{t("Гражданство")}</dt>
+                <dd>{t("Российская Федерация")}</dd>
               </div>
               <div>
-                <dt>Проживание</dt>
-                <dd>Новосибирск, Россия</dd>
+                <dt>{t("Проживание")}</dt>
+                <dd>{t("Новосибирск, Россия")}</dd>
               </div>
             </dl>
             <dl>
               <div>
-                <dt>Занятость</dt>
-                <dd>Полная</dd>
+                <dt>{t("Занятость")}</dt>
+                <dd>{t("Полная")}</dd>
               </div>
               <div>
-                <dt>Формат работы</dt>
-                <dd>Удалённая работа</dd>
+                <dt>{t("Формат работы")}</dt>
+                <dd>{t("Удалённая работа")}</dd>
               </div>
             </dl>
           </div>
@@ -247,9 +264,9 @@ export function Resume() {
             aria-labelledby="experience-title"
           >
             <SectionHeading
-              title="Опыт и проекты"
+              title={t("Опыт и проекты")}
               id="experience-title"
-              note="Коммерческая разработка"
+              note={t("Коммерческая разработка")}
             />
             <div className={styles.company}>
               <div className={styles.companyInfo}>
@@ -259,13 +276,14 @@ export function Resume() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    ООО «Интабия» <IconArrowUpRight size={17} />
+                    {t("ООО «Интабия»") + " "}
+                    <IconArrowUpRight size={17} />
                   </a>
                 </h3>
-                <p>Frontend-разработчик · Новосибирск</p>
+                <p>{t("Frontend-разработчик · Новосибирск")}</p>
               </div>
               <div className={styles.companyPeriod}>
-                <span>07.2020 — настоящее время</span>
+                <span>{t("07.2020 — настоящее время")}</span>
                 <strong>{experience}</strong>
               </div>
             </div>
@@ -283,17 +301,17 @@ export function Resume() {
             aria-labelledby="skills-title"
           >
             <SectionHeading
-              title="Технологии"
+              title={t("Навыки")}
               id="skills-title"
-              note="Инструменты и практика"
+              note={t("Инструменты и практика")}
             />
             <div className={styles.skillsGrid}>
               {skills.map((group) => (
                 <article key={group.name} className={styles.skill}>
-                  <h3>{group.name}</h3>
+                  <h3>{t(group.name)}</h3>
                   <ul className={styles.tags}>
                     {group.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>{t(item)}</li>
                     ))}
                   </ul>
                 </article>
@@ -305,18 +323,18 @@ export function Resume() {
             className={styles.section}
             aria-labelledby="education-title"
           >
-            <SectionHeading title="Образование" id="education-title" />
+            <SectionHeading title={t("Образование")} id="education-title" />
             <div className={styles.education}>
               <article>
                 <div className={styles.educationPeriod}>
                   2017<span>2021</span>
                 </div>
                 <div>
-                  <h3>Новосибирский государственный университет</h3>
-                  <p className={styles.degree}>Бизнес-информатика</p>
-                  <p>Экономический факультет · Новосибирск</p>
+                  <h3>{t("Новосибирский государственный университет")}</h3>
+                  <p className={styles.degree}>{t("Бизнес-информатика")}</p>
+                  <p>{t("Экономический факультет · Новосибирск")}</p>
                   <span className={styles.educationLevel}>
-                    Высшее образование · Бакалавриат
+                    {t("Высшее образование · Бакалавриат")}
                   </span>
                 </div>
               </article>
@@ -325,11 +343,11 @@ export function Resume() {
                   2006<span>2017</span>
                 </div>
                 <div>
-                  <h3>МБОУ Гимназия 21</h3>
+                  <h3>{t("МБОУ Гимназия 21")}</h3>
                   <p className={styles.degree}>
-                    Среднее полное образование · 11 классов
+                    {t("Среднее полное образование · 11 классов")}
                   </p>
-                  <p>Кемерово</p>
+                  <p>{t("Кемерово")}</p>
                 </div>
               </article>
             </div>
@@ -340,9 +358,9 @@ export function Resume() {
             aria-labelledby="feedback-title"
           >
             <SectionHeading
-              title="Рекомендации"
+              title={t("Рекомендации")}
               id="feedback-title"
-              note="Отзывы коллег"
+              note={t("Отзывы коллег")}
             />
             <Feedback />
           </section>
@@ -353,9 +371,9 @@ export function Resume() {
           aria-labelledby="contacts-title"
         >
           <div>
-            <span className={styles.sectionLabel}>НА СВЯЗИ</span>
-            <h2 id="contacts-title">Контакты</h2>
-            <p>Для обсуждения проектов и сотрудничества</p>
+            <span className={styles.sectionLabel}>{t("НА СВЯЗИ")}</span>
+            <h2 id="contacts-title">{t("Контакты")}</h2>
+            <p>{t("Для обсуждения проектов и сотрудничества")}</p>
           </div>
           <div className={styles.contactLinks}>
             <a href="mailto:starkova_k.s@mail.ru">
@@ -381,8 +399,8 @@ export function Resume() {
         </section>
       </main>
       <footer className={styles.footer}>
-        <span>Ксения Старкова · Frontend-разработчик</span>
-        <a href="#main">Наверх ↑</a>
+        <span>{t("Ксения Старкова · Frontend-разработчик")}</span>
+        <a href="#main">{t("Наверх ↑")}</a>
       </footer>
     </div>
   );

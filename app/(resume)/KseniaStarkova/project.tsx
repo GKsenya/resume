@@ -1,9 +1,14 @@
+"use client";
+
+import { useTranslate } from "i18n/provider";
+
 import { IconArrowUpRight, IconChevronDown } from "@tabler/icons-react";
 import { ReactNode } from "react";
 import styles from "./resume.module.css";
 
 type ProjectProps = {
   name: string;
+  fullstack?: boolean;
   subtitle: string;
   link?: string;
   goal: string;
@@ -14,6 +19,7 @@ type ProjectProps = {
 
 export function Project({
   name,
+  fullstack = false,
   subtitle,
   link,
   goal,
@@ -21,6 +27,7 @@ export function Project({
   description,
   additionalInfo,
 }: ProjectProps) {
+  const t = useTranslate();
   return (
     <article className={styles.project}>
       <div className={styles.projectLead}>
@@ -33,7 +40,7 @@ export function Project({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                aria-label={`Открыть сайт ${name}`}
+                aria-label={t("Открыть сайт {name}", { name })}
               >
                 <IconArrowUpRight size={22} />
               </a>
@@ -42,11 +49,9 @@ export function Project({
           <h3>{name}</h3>
           <p className={styles.projectGoal}>{goal}</p>
           <p className={styles.role}>
-            {name === "Сервис учёта рабочего времени сотрудников"
-              ? "Fullstack-разработка"
-              : "Frontend-разработка"}
+            {fullstack ? t("Fullstack-разработка") : t("Frontend-разработка")}
           </p>
-          <ul className={styles.tags} aria-label="Технологии">
+          <ul className={styles.tags} aria-label={t("Технологии")}>
             {technologies.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -58,7 +63,11 @@ export function Project({
       </div>
       <details className={styles.details}>
         <summary>
-          Подробнее <span className={styles.srOnly}>о проекте {name}</span>
+          {t("Подробнее") + " "}
+          <span className={styles.srOnly}>
+            {t("о проекте") + " "}
+            {name}
+          </span>
           <IconChevronDown size={18} />
         </summary>
         <div className={styles.projectDescription}>{description}</div>
@@ -67,16 +76,12 @@ export function Project({
   );
 }
 
-export function ReadMoreLink({
-  url,
-  label = "Кейс проекта",
-}: {
-  url: string;
-  label?: string;
-}) {
+export function ReadMoreLink({ url, label }: { url: string; label?: string }) {
+  const t = useTranslate();
   return (
     <a href={url} target="_blank" rel="noopener noreferrer">
-      {label} <IconArrowUpRight size={16} aria-hidden="true" />
+      {label ?? t("Кейс проекта")}{" "}
+      <IconArrowUpRight size={16} aria-hidden="true" />
     </a>
   );
 }
