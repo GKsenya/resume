@@ -1,28 +1,14 @@
-import { Metadata } from 'next';
-import { Certificates } from './certificates';
-import { Education } from './education';
-import { Experience } from './experience';
-import { ExperienceBeforeIT } from './experienceBeforeIT';
-import { Feedback } from './feedback';
-import { Introduce } from './introduce';
-import { Navigation } from './navigation';
-import { Skills } from './skills';
+import { pageMetadata } from "i18n/pageMetadata";
+import { LocalizedPage } from "i18n/provider";
+import { Resume } from "../GregorStarkov2/resume";
 
-export const metadata: Metadata = {
-  title: 'Старков Георгий | ios-разработчик',
-};
+const locale = "ru";
+export const metadata = pageMetadata(locale, "georgiy");
 
-export default function GregorStarkov() {
+export default function GeorgiyStarkovPage() {
   return (
-    <main>
-      <Navigation />
-      <Introduce />
-      <Skills />
-      <Experience />
-      <ExperienceBeforeIT />
-      <Education />
-      <Certificates />
-      <Feedback />
-    </main>
+    <LocalizedPage locale={locale} path="/GregorStarkov/">
+      <Resume locale={locale} />
+    </LocalizedPage>
   );
 }

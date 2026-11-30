@@ -14,7 +14,7 @@ const contacts = [
   {
     label: "Телефон",
     value: "+7-914-873-93-32",
-    href: "tel:89148739332",
+    href: "tel:+79148739332",
     Icon: IconPhone,
   },
   {
@@ -55,14 +55,12 @@ export function ContactLinks({
           <li key={label}>
             <a
               href={href}
-              aria-label={
-                isSection ? `${translatedLabel}: ${value}` : undefined
-              }
+              aria-label={`${translatedLabel}: ${value}`}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
             >
               <Icon size={18} aria-hidden="true" />
-              <span>{isSection ? value : translatedLabel}</span>
+              <span>{value}</span>
               {isSection && <IconArrowUpRight size={17} aria-hidden="true" />}
             </a>
           </li>

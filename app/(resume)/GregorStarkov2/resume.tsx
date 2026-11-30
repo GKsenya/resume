@@ -22,21 +22,13 @@ export function Resume({ locale }: { locale: Locale }) {
       <main id="main" tabIndex={-1}>
         <Introduce />
         <Experience />
-        <Skills />
         <ExperienceBeforeIT />
+        <Skills />
         <Education />
         <Certificates />
         <Feedback />
         <Contacts />
       </main>
-      <footer className={styles.footer}>
-        <div className={`${styles.container} ${styles.footerLayout}`}>
-          <span>
-            {t("Георгий Старков")} · {t("iOS-разработчик")}
-          </span>
-          <a href="#introduce">{t("Наверх ↑")}</a>
-        </div>
-      </footer>
     </div>
   );
 }

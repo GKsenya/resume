@@ -22,15 +22,16 @@ export function Project({
   additionalInfo,
 }: ProjectProps) {
   const t = useTranslate();
-  const groups = (
-    Array.isArray(technologies)
+  const groups = [
+    { label: t("Архитектура"), items: architecture ? [architecture] : [] },
+    ...(Array.isArray(technologies)
       ? [{ label: t("Стек"), items: technologies }]
       : [
           { label: t("Языки"), items: technologies?.languages ?? [] },
           { label: t("UI-библиотеки"), items: technologies?.uiLibraries ?? [] },
           { label: t("Фреймворки"), items: technologies?.frameworks ?? [] },
-        ]
-  ).filter(({ items }) => items.length > 0);
+        ]),
+  ].filter(({ items }) => items.length > 0);
 
   return (
     <article className={styles.project}>
@@ -47,12 +48,6 @@ export function Project({
             )}
           </h4>
           <p>{goal}</p>
-          {architecture && (
-            <p className={styles.architecture}>
-              {t("Архитектура ·") + " "}
-              {architecture}
-            </p>
-          )}
           {groups.length > 0 && (
             <dl className={styles.techStack}>
               {groups.map(({ label, items }) => (

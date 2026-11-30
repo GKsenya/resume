@@ -2,15 +2,15 @@
 
 import { LanguageSelect, useTranslate } from "i18n/provider";
 
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { IconBrandApple, IconMenu2, IconX } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./resume.module.css";
 
 const sections = [
   ["introduce", "Главная"],
   ["experience", "Опыт работы"],
-  ["skills", "Навыки"],
   ["experience-before-IT", "Опыт до IT"],
+  ["skills", "Навыки"],
   ["education", "Образование"],
   ["certificates", "Сертификаты"],
   ["feedback", "Рекомендации"],
@@ -136,7 +136,8 @@ export function Navigation() {
           className={styles.brand}
           onClick={() => selectSection("introduce")}
         >
-          {t("Георгий Старков")}
+          <IconBrandApple size={24} aria-hidden="true" />
+          <span>{t("iOS-разработчик")}</span>
         </a>
         <LanguageSelect className={styles.languageControl} compact={compact} />
         <button

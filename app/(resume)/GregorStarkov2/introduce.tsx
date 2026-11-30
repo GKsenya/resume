@@ -73,22 +73,20 @@ export function Introduce() {
           </div>
         </div>
       </div>
-      <div className={styles.factsSection}>
-        <div className={`${styles.container} ${styles.factsWrap}`}>
-          {factGroups.map(({ title, items }) => (
-            <div key={title}>
-              <h2>{title}</h2>
-              <dl className={styles.facts}>
-                {items.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </div>
+      <div className={`${styles.container} ${styles.factsWrap}`}>
+        {factGroups.map(({ title, items }) => (
+          <div className={styles.factsCard} key={title}>
+            <h2>{title}</h2>
+            <dl className={styles.facts}>
+              {items.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
     </section>
   );

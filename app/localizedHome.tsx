@@ -12,7 +12,7 @@ const profiles = [
     status: "В активном поиске работы",
     statusTone: styles.searching,
     photo: "/portraits/georgiy-studio.webp",
-    href: "/GregorStarkov2/",
+    href: "/GregorStarkov/",
   },
   {
     name: "Ксения Старкова",
