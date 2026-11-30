@@ -77,7 +77,7 @@ export function LanguageSelect({
       >
         {Object.entries(locales).map(([code, name]) => (
           <option key={code} value={code} lang={code} aria-label={name}>
-            {compact ? code.toUpperCase() : name}
+            {code.toUpperCase()}
           </option>
         ))}
       </select>

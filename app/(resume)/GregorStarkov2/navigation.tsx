@@ -4,6 +4,7 @@ import { LanguageSelect, useTranslate } from "i18n/provider";
 
 import { IconBrandApple, IconMenu2, IconX } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HomeLink } from "../homeLink";
 import styles from "./resume.module.css";
 
 const sections = [
@@ -42,12 +43,13 @@ export function Navigation() {
       );
       const linkGap = parseFloat(getComputedStyle(menu).columnGap);
       const rowStyle = getComputedStyle(row);
-      const gutter = parseFloat(rowStyle.marginInlineStart);
+      const startGutter = parseFloat(rowStyle.marginInlineStart);
+      const endGutter = parseFloat(rowStyle.marginInlineEnd);
       const languageSpace = parseFloat(
         getComputedStyle(header).getPropertyValue("--language-space"),
       );
       const availableWidth =
-        header.clientWidth - gutter - Math.max(gutter, languageSpace);
+        header.clientWidth - startGutter - Math.max(endGutter, languageSpace);
       const needsMenu =
         brand.offsetWidth +
           parseFloat(rowStyle.columnGap) +
@@ -129,6 +131,7 @@ export function Navigation() {
         }
       }}
     >
+      <HomeLink />
       <div ref={rowRef} className={`${styles.container} ${styles.headerRow}`}>
         <a
           href="#introduce"

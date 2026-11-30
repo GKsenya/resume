@@ -57,11 +57,12 @@
   scroll-margin-top: 140px;
 }
 .header {
-  --language-space: 160px;
+  --language-space: 120px;
   position: sticky;
   top: 0;
   z-index: 20;
   padding: 20px var(--section-padding);
+  padding-inline-start: max(var(--section-padding), 68px);
   padding-inline-end: max(var(--section-padding), var(--language-space));
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

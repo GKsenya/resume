@@ -1,0 +1,22 @@
+.link {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 16px;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 8px;
+  background-color: var(--home-link-background, transparent);
+  color: inherit;
+}
+
+.link:hover {
+  background-image: linear-gradient(#7f7f7f1a, #7f7f7f1a);
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

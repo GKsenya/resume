@@ -18,7 +18,7 @@ export default function KseniaStarkova() {
       <Box bg='gray.0'>
         <Navigation />
         <ScrollArea
-          h={{ base: '94vh', sm: '100vh' }}
+          h={{ base: 'calc(100vh - max(6vh, 44px))', sm: '100vh' }}
           scrollbars='y'
           type='auto'
         >

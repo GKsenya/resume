@@ -5,8 +5,7 @@
   position: relative;
   display: grid;
   align-items: center;
-  padding: clamp(36px, 8vw, 120px) 6vw;
-  padding-block-start: clamp(76px, 8vw, 120px);
+  padding: clamp(76px, 10svh, 104px) 6vw clamp(20px, 4svh, 48px);
   background: #f7f5f0;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
@@ -22,15 +21,19 @@
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
   gap: clamp(28px, 6vw, 96px);
-  width: min(100%, 1320px);
+  width: min(100%, 1200px);
   margin-inline: auto;
   border-top: 2px solid var(--ink);
-  padding-top: clamp(24px, 4vw, 56px);
+  padding-top: clamp(24px, 4svh, 48px);
+}
+
+.header {
+  container-type: inline-size;
 }
 
 .header h1 {
   margin: 0;
-  font-size: clamp(34px, 4.1vw, 64px);
+  font-size: clamp(34px, min(4.1vw, 14cqi), 64px);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.055em;
@@ -62,6 +65,7 @@
 
 .portrait {
   aspect-ratio: 5 / 6;
+  max-block-size: clamp(180px, 48svh, 400px);
   overflow: hidden;
   background: #e4dfd7;
 }
@@ -132,6 +136,14 @@
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;
+    row-gap: 24px;
+    width: min(100%, 640px);
+  }
+  .portrait {
+    max-block-size: clamp(180px, 36svh, 400px);
+  }
+  .portrait img {
+    object-position: center 20%;
   }
 }
 
@@ -139,5 +151,11 @@
   .profiles {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .portrait {
+    max-block-size: 400px;
+  }
+  .portrait img {
+    object-position: center 25%;
   }
 }

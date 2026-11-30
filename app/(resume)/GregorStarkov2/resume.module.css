@@ -37,7 +37,7 @@
 }
 
 .header {
-  --language-space: 160px;
+  --language-space: 120px;
   --control-border: #ffffff80;
   position: sticky;
   top: 0;
@@ -55,6 +55,7 @@
 .headerRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  margin-inline-start: max(var(--gutter), 68px);
   margin-inline-end: max(var(--gutter), var(--language-space));
   align-items: center;
   column-gap: clamp(8px, 2vw, 24px);

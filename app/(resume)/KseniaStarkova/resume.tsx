@@ -14,6 +14,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getPeriod } from "utils";
+import { HomeLink } from "../homeLink";
 import { FrontendProjects } from "./experience/frontendProjects";
 import { FullstackProjects } from "./experience/fullstackProjects";
 import { PlatformProject } from "./experience/platformProject";
@@ -53,12 +54,13 @@ export function Resume() {
     const links = Array.from(navigation.querySelectorAll("a"));
     const updateNavigation = () => {
       const headerStyle = getComputedStyle(header);
-      const gutter = parseFloat(headerStyle.paddingInlineStart);
+      const startGutter = parseFloat(headerStyle.paddingInlineStart);
+      const endGutter = parseFloat(headerStyle.paddingInlineEnd);
       const languageSpace = parseFloat(
         headerStyle.getPropertyValue("--language-space"),
       );
       const availableWidth =
-        header.clientWidth - gutter - Math.max(gutter, languageSpace);
+        header.clientWidth - startGutter - Math.max(endGutter, languageSpace);
       const linkGap = parseFloat(getComputedStyle(navigation).columnGap);
       const requiredWidth =
         brand.offsetWidth +
@@ -108,6 +110,7 @@ export function Resume() {
           }
         }}
       >
+        <HomeLink />
         <a
           className={styles.brand}
           ref={brandRef}

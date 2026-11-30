@@ -4,6 +4,7 @@ import { ActionIcon, Box, Burger, Group, Modal, NavLink, Stack, Text } from '@ma
 import { useDisclosure } from '@mantine/hooks';
 import { IconBrandTelegram, IconMail, IconPhone } from '@tabler/icons-react';
 import { Fragment, useState } from 'react';
+import { HomeLink } from '../homeLink';
 import classes from './navigation.module.css';
 
 type SectionProp = {
@@ -44,20 +45,21 @@ export const Navigation = () => {
 
   return (
     <Fragment>
-      <Box bg='dark.8' w='100vw' h='6vh' hiddenFrom='sm' />
+      <Box bg='dark.8' w='100vw' h='6vh' mih={44} hiddenFrom='sm' />
       <Group
         pos='fixed'
         top={0}
         bg='dark.8'
-        w='100vw'
-        h='6vh'
+        w={{ base: '100vw', sm: 0 }}
+        h={{ base: '6vh', sm: 68 }}
+        mih={44}
         c='white'
         justify='flex-end'
-        px='6vw'
-        style={{ zIndex: 10000 }}
-        hiddenFrom='sm'
+        pr={{ base: '6vw', sm: 0 }}
+        style={{ '--home-link-background': 'var(--mantine-color-dark-8)', zIndex: 10000 }}
       >
-        <Burger opened={opened} onClick={toggle} aria-label="Toggle navigation" color='white' />
+        <HomeLink />
+        <Burger opened={opened} onClick={toggle} aria-label="Toggle navigation" color='white' hiddenFrom='sm' />
       </Group>
       <Modal
         opened={opened}

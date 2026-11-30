@@ -5,6 +5,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconBrandApple, IconBrandTelegram, IconDownload, IconMail, IconPhone } from '@tabler/icons-react';
 import useActiveSection from 'hooks/useActiveSection';
 import { Fragment, useEffect, useState } from 'react';
+import { HomeLink } from '../homeLink';
 import classes from './navigation.module.css';
 
 type SectionProp = {
@@ -66,11 +67,12 @@ export const Navigation = () => {
         w='100%'
         h='80px'
         c='white'
-        pl={{ base: '6vw', md: '2vw' }}
+        pl='68px'
         pr={{ base: '6vw', md: 60, lg: 88, xl: 128 }}
         style={{ zIndex: 10000 }}
         gap={0}
       >
+        <HomeLink />
         <Group wrap='nowrap' gap={8} align='center'>
           <Box
             w={{ base: 24, xl: 32 }}
