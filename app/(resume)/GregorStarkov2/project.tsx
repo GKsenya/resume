@@ -5,10 +5,13 @@ import { useTranslate } from "i18n/provider";
 import { IconArrowUpRight, IconChevronDown } from "@tabler/icons-react";
 import type { ComponentProps } from "react";
 import type { Project as SharedProject } from "components";
+import { ProjectTechnologies } from "../projectTechnologies";
 import { Gallery } from "./gallery";
 import styles from "./resume.module.css";
 
-type ProjectProps = ComponentProps<typeof SharedProject>;
+type ProjectProps = ComponentProps<typeof SharedProject> & {
+  aiTools?: readonly string[];
+};
 
 export function Project({
   name,
@@ -17,6 +20,7 @@ export function Project({
   goal,
   architecture,
   technologies,
+  aiTools,
   description,
   imgUrls,
   additionalInfo,
@@ -31,7 +35,8 @@ export function Project({
           { label: t("UI-библиотеки"), items: technologies?.uiLibraries ?? [] },
           { label: t("Фреймворки"), items: technologies?.frameworks ?? [] },
         ]),
-  ].filter(({ items }) => items.length > 0);
+    { label: t("Инструменты ИИ"), items: aiTools ?? [] },
+  ];
 
   return (
     <article className={styles.project}>
@@ -48,22 +53,7 @@ export function Project({
             )}
           </h4>
           <p>{goal}</p>
-          {groups.length > 0 && (
-            <dl className={styles.techStack}>
-              {groups.map(({ label, items }) => (
-                <div key={label} className={styles.techGroup}>
-                  <dt>{label}</dt>
-                  <dd>
-                    <ul>
-                      {items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          <ProjectTechnologies groups={groups} />
           {additionalInfo && (
             <div className={styles.projectLinks}>{additionalInfo}</div>
           )}

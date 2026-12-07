@@ -278,9 +278,12 @@
   border-bottom: 1px solid #b2bfb5;
   padding-bottom: 5px;
 }
+.about,
+.section:has(.skillsGrid) {
+  background: #f2f4ef;
+}
 .about {
   padding: 65px var(--section-padding) 75px;
-  background: #f2f4ef;
   display: grid;
   grid-template-columns: 0.85fr 1.25fr;
   gap: 85px;
@@ -298,8 +301,10 @@
   font-size: 40px;
   line-height: 1.2;
   font-weight: 400;
-  margin-top: 15px;
   letter-spacing: -0.8px;
+}
+.about h2 {
+  margin-top: 15px;
 }
 .aboutIntro p {
   font-size: 16px;
@@ -537,13 +542,10 @@
 .projectDescription ul ul {
   margin-top: 8px;
 }
-.section:has(.skillsGrid) {
-  background: #e4ebe3;
-}
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
 }
 .skill {
   min-width: 0;
@@ -551,21 +553,29 @@
   border-top: 1px solid #b9c9ba;
 }
 .skill h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   font-size: 16px;
   line-height: 1.5;
   font-weight: 500;
   min-height: 42px;
 }
-.skill .tags {
-  margin-top: 13px;
-  gap: 6px;
+.skill h3 svg {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--accent);
 }
-.skill .tags li {
-  border: 0;
-  background: transparent;
-  padding: 0 10px 3px 0;
+.skillList {
+  margin: 13px 0 0;
+  padding-inline-start: 20px;
+  list-style: disc;
   font-size: 14px;
+  line-height: 1.45;
   color: #4d6554;
+}
+.skillList li::marker {
+  color: var(--accent);
 }
 .education article {
   display: grid;
@@ -662,43 +672,39 @@
 }
 .contacts {
   padding: 70px var(--section-padding);
-  background: #b4c2b6;
+  background: var(--sage);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: 60px;
 }
-.contacts .sectionLabel {
-  color: #405a45;
-}
 .contacts > div > p {
-  color: #48614e;
   font-size: 14px;
   margin-top: 20px;
 }
 .contactLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 23px;
-  padding-top: 20px;
+  display: grid;
+  gap: 4px;
 }
 .contactLinks a {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 8px;
+  border-bottom: 1px solid #263d354d;
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
-.contactLinks a > svg:last-child {
-  margin-left: auto;
+.contactLinks a:hover,
+.contactLinks a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 24px var(--section-padding);
-  background: #fff;
-  font-size: 14px;
-  color: var(--muted);
+.contactLinks a:focus-visible {
+  outline-color: var(--ink);
 }
 .srOnly {
   position: absolute;
@@ -780,6 +786,7 @@
     padding: 25px;
   }
   .skillsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 25px;
   }
 }
@@ -948,16 +955,13 @@
     font-size: 14px;
   }
   .skillsGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 23px;
   }
   .skill {
     padding-block: 20px;
   }
   .skill h3 {
-    font-size: 14px;
-  }
-  .skill .tags li {
     font-size: 14px;
   }
   .education article {
@@ -989,20 +993,7 @@
     padding-block: 45px;
   }
   .contacts > div > p {
-    font-size: 14px;
     margin-top: 15px;
-  }
-  .contactLinks {
-    padding-top: 0;
-    gap: 20px;
-  }
-  .contactLinks a {
-    font-size: 14px;
-  }
-  .footer {
-    font-size: 14px;
-    padding-block: 20px;
-    gap: 15px;
   }
 }
 @media (max-width: 360px) {

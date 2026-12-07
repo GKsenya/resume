@@ -19,8 +19,8 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
-  gap: clamp(28px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(760px, 2.2fr);
+  gap: clamp(28px, 4vw, 64px);
   width: min(100%, 1200px);
   margin-inline: auto;
   border-top: 2px solid var(--ink);
@@ -33,7 +33,7 @@
 
 .header h1 {
   margin: 0;
-  font-size: clamp(34px, min(4.1vw, 14cqi), 64px);
+  font-size: clamp(31px, min(3.7vw, 13cqi), 58px);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.055em;
@@ -42,8 +42,8 @@
 
 .profiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.8vw, 40px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -78,7 +78,19 @@
   object-position: center 25%;
 }
 
+.portraitPlaceholder {
+  display: grid;
+  place-items: center;
+  color: #425775;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+}
+
 .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   padding-block: 20px 16px;
 }
 
@@ -90,14 +102,17 @@
 }
 
 .info p {
-  margin: 8px 0 5px;
+  margin: 8px 0 11px;
   font-size: 16px;
 }
 
+.stack {
+  white-space: nowrap;
+}
+
 .status {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 5px 10px;
+  margin-top: auto;
+  padding: 4px 8px;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
@@ -119,7 +134,6 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: auto;
   padding-block: 12px;
   border-top: 1px solid #cec9c1;
   color: var(--accent);
@@ -133,11 +147,11 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .layout {
     grid-template-columns: 1fr;
     row-gap: 24px;
-    width: min(100%, 640px);
+    width: min(100%, 800px);
   }
   .portrait {
     max-block-size: clamp(180px, 36svh, 400px);
@@ -149,7 +163,6 @@
 
 @media (max-width: 480px) {
   .profiles {
-    grid-template-columns: 1fr;
     gap: 28px;
   }
   .portrait {

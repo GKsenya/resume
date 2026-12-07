@@ -21,7 +21,7 @@ import {
   IconWall,
 } from "@tabler/icons-react";
 import { ResumeSection } from "./section";
-import styles from "./resume.module.css";
+import { SkillGrid } from "./skillGrid";
 
 const data = [
   {
@@ -127,23 +127,13 @@ export function Skills() {
   const t = useTranslate();
   return (
     <ResumeSection id="skills" title={t("Навыки")}>
-      <div className={styles.skillGrid}>
-        {data.map(({ name, icon: Icon, items }) => (
-          <div className={styles.skillCard} key={name}>
-            <h3>
-              <span className={styles.skillIcon}>
-                <Icon size={20} stroke={1.75} aria-hidden="true" />
-              </span>
-              {t(name)}
-            </h3>
-            <ul>
-              {items.map((item) => (
-                <li key={item}>{t(item)}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <SkillGrid
+        groups={data.map(({ name, icon, items }) => ({
+          name: t(name),
+          icon,
+          items: items.map((item) => t(item)),
+        }))}
+      />
     </ResumeSection>
   );
 }

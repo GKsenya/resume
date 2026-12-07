@@ -3,11 +3,17 @@
 import { LanguageSelect, useTranslate } from "i18n/provider";
 
 import { IconBrandApple, IconMenu2, IconX } from "@tabler/icons-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { HomeLink } from "../homeLink";
 import styles from "./resume.module.css";
 
-const sections = [
+const defaultSections = [
   ["introduce", "Главная"],
   ["experience", "Опыт работы"],
   ["experience-before-IT", "Опыт до IT"],
@@ -16,9 +22,17 @@ const sections = [
   ["certificates", "Сертификаты"],
   ["feedback", "Рекомендации"],
   ["contacts", "Контакты"],
-];
+] as const;
 
-export function Navigation() {
+export function Navigation({
+  sections = defaultSections,
+  brand,
+  navigationId = "gregor-resume-navigation",
+}: {
+  sections?: readonly (readonly [string, string])[];
+  brand?: ReactNode;
+  navigationId?: string;
+} = {}) {
   const t = useTranslate();
   const rowRef = useRef<HTMLDivElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
@@ -64,7 +78,7 @@ export function Navigation() {
     [row, brand, ...links].forEach((element) => observer.observe(element));
     update();
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   useEffect(() => {
     const targets = sections
@@ -112,7 +126,7 @@ export function Navigation() {
       window.removeEventListener("hashchange", scheduleUpdate);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [sections]);
 
   const selectSection = (id: string) => {
     setActiveSection(id);
@@ -139,8 +153,12 @@ export function Navigation() {
           className={styles.brand}
           onClick={() => selectSection("introduce")}
         >
-          <IconBrandApple size={24} aria-hidden="true" />
-          <span>{t("iOS-разработчик")}</span>
+          {brand ?? (
+            <>
+              <IconBrandApple size={24} aria-hidden="true" />
+              <span>{t("iOS-разработчик")}</span>
+            </>
+          )}
         </a>
         <LanguageSelect className={styles.languageControl} compact={compact} />
         <button
@@ -149,7 +167,7 @@ export function Navigation() {
           className={styles.toggle}
           aria-label={open ? t("Закрыть меню") : t("Открыть меню")}
           aria-expanded={open}
-          aria-controls="gregor-resume-navigation"
+          aria-controls={navigationId}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? (
@@ -162,7 +180,7 @@ export function Navigation() {
           <nav
             ref={menuRef}
             className={styles.navigation}
-            id="gregor-resume-navigation"
+            id={navigationId}
             aria-label={t("Разделы резюме")}
           >
             {sections.map(([id, label]) => (

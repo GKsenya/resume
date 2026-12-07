@@ -60,7 +60,7 @@ export const Feedback = () => {
   );
 };
 
-function FeedbackCard({
+export function FeedbackCard({
   name,
   position,
   text,

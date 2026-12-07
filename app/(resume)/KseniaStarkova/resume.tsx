@@ -20,7 +20,7 @@ import { FullstackProjects } from "./experience/fullstackProjects";
 import { PlatformProject } from "./experience/platformProject";
 import { Feedback } from "./feedback";
 import { ProjectGrid } from "./projectGrid";
-import { skills } from "./skillsData";
+import { skillIcons, skills } from "./skillsData";
 import styles from "./resume.module.css";
 
 const sections = [
@@ -309,16 +309,23 @@ export function Resume() {
               note={t("Инструменты и практика")}
             />
             <div className={styles.skillsGrid}>
-              {skills.map((group) => (
-                <article key={group.name} className={styles.skill}>
-                  <h3>{t(group.name)}</h3>
-                  <ul className={styles.tags}>
-                    {group.items.map((item) => (
-                      <li key={item}>{t(item)}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+              {skills.map(({ name, items }) => {
+                const Icon = skillIcons[name];
+
+                return (
+                  <article key={name} className={styles.skill}>
+                    <h3>
+                      <Icon size={20} stroke={1.75} aria-hidden="true" />
+                      {t(name)}
+                    </h3>
+                    <ul className={styles.skillList}>
+                      {items.map((item) => (
+                        <li key={item}>{t(item)}</li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
             </div>
           </section>
           <section
@@ -374,7 +381,6 @@ export function Resume() {
           aria-labelledby="contacts-title"
         >
           <div>
-            <span className={styles.sectionLabel}>{t("НА СВЯЗИ")}</span>
             <h2 id="contacts-title">{t("Контакты")}</h2>
             <p>{t("Для обсуждения проектов и сотрудничества")}</p>
           </div>
@@ -401,10 +407,6 @@ export function Resume() {
           </div>
         </section>
       </main>
-      <footer className={styles.footer}>
-        <span>{t("Ксения Старкова · Frontend-разработчик")}</span>
-        <a href="#main">{t("Наверх ↑")}</a>
-      </footer>
     </div>
   );
 }

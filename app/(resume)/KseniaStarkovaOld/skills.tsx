@@ -1,9 +1,8 @@
 import { Box, Grid, GridCol } from '@mantine/core';
-import { IconBrandReact, IconBrush, IconBug, IconChartBar, IconCode, IconContainer, IconDeviceTabletCode, IconDots, IconForms, IconGitBranch, IconPackage, IconShield, IconTimeline } from '@tabler/icons-react';
 import { TechnologiesGroupCardV2, Title } from 'components';
-import { ReactElement } from 'react';
+import { skillIcons } from '../KseniaStarkova/skillsData';
 
-const skills = [
+const skills: { name: keyof typeof skillIcons; items: string[] }[] = [
   {
     name: 'Языки и технологии',
     items: ['JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'],
@@ -58,87 +57,6 @@ const skills = [
   }
 ];
 
-const iconsMap: Record<string, ReactElement> = {
-  'Языки и технологии': (
-    <IconCode
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Фреймворки и библиотеки': (
-    <IconBrandReact
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'UI-компоненты и стилизация': (
-    <IconBrush
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Графика и карты': (
-    <IconChartBar
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Работа с формами и валидацией': (
-    <IconForms
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Документация и дизайн системы': (
-    <IconDeviceTabletCode
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'API и безопасность': (
-    <IconShield
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Тестирование': (
-    <IconBug
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Системы контроля версий': (
-    <IconGitBranch
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Сборка и управление зависимостями': (
-    <IconPackage
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Инструменты автоматизации': (
-    <IconContainer
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Методологии разработки': (
-    <IconTimeline
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-  'Прочие технологии': (
-    <IconDots
-      size={24}
-      style={{ minWidth: '24px' }}
-    />
-  ),
-};
-
 export const Skills = () => {
   return (
     <Box
@@ -151,18 +69,22 @@ export const Skills = () => {
         mt={{ base: 'md', sm: 'xl' }}
         gutter={28}
       >
-        {skills.map(({ name, items }) => (
-          <GridCol
-            key={name}
-            span={{ base: 12, xs: 6, md: 4, lg: 4, xl: 3, xxl: 2 }}
-          >
-            <TechnologiesGroupCardV2
-              icon={iconsMap[name]}
-              name={name}
-              technologies={items}
-            />
-          </GridCol>
-        ))}
+        {skills.map(({ name, items }) => {
+          const Icon = skillIcons[name];
+
+          return (
+            <GridCol
+              key={name}
+              span={{ base: 12, xs: 6, md: 4, lg: 4, xl: 3, xxl: 2 }}
+            >
+              <TechnologiesGroupCardV2
+                icon={<Icon size={24} style={{ minWidth: '24px' }} aria-hidden="true" />}
+                name={name}
+                technologies={items}
+              />
+            </GridCol>
+          );
+        })}
       </Grid>
       {/* <Stack
         gap='md'

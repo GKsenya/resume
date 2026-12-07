@@ -6,8 +6,8 @@ type Company = {
   fromTo: string;
   period: string;
   position: string;
-  city: string;
-  link: string;
+  city?: string;
+  link?: string;
 };
 
 export function CompanyCard({
@@ -22,13 +22,15 @@ export function CompanyCard({
     <div className={styles.company}>
       <div>
         <h3>
-          <a href={link} target="_blank" rel="noopener noreferrer">
-            {name} <IconArrowUpRight size={17} aria-hidden="true" />
-          </a>
+          {link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              {name} <IconArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          ) : (
+            name
+          )}
         </h3>
-        <p>
-          {position} · {city}
-        </p>
+        <p>{city ? `${position} · ${city}` : position}</p>
       </div>
       <div className={styles.companyDates}>
         <strong>{fromTo}</strong>
