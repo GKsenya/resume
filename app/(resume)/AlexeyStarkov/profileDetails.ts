@@ -33,6 +33,6 @@ export function getAlexeyDetails(locale: Locale) {
           [t("Английский язык"), `A2‑B1 · ${t("чтение техдокументации")}`],
         ],
       },
-    ],
+    ] as const,
   };
 }

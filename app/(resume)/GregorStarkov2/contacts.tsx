@@ -8,6 +8,7 @@ import {
   IconPhone,
 } from "@tabler/icons-react";
 import { useTranslate } from "i18n/provider";
+import profileStyles from "../profileHeader.module.css";
 import styles from "./resume.module.css";
 
 const contactIcons = {
@@ -24,7 +25,7 @@ export type Contact = {
   icon: keyof typeof contactIcons;
 };
 
-export function ContactIcon({ icon }: { icon: Contact["icon"] }) {
+function ContactIcon({ icon }: { icon: Contact["icon"] }) {
   const Icon = contactIcons[icon];
   return <Icon size={18} aria-hidden="true" />;
 }
@@ -56,20 +57,22 @@ const contacts: readonly Contact[] = [
   },
 ];
 
-export function ContactLinks({
-  variant = "hero",
+function ContactLinks({
+  variant,
   items = contacts,
+  openExternalInNewTab = true,
 }: {
-  variant?: "hero" | "section";
+  variant: "card" | "section";
   items?: readonly Contact[];
+  openExternalInNewTab?: boolean;
 }) {
   const t = useTranslate();
   const isSection = variant === "section";
 
   return (
-    <ul className={isSection ? styles.contactList : styles.contacts}>
+    <ul className={isSection ? styles.contactList : undefined} role="list">
       {items.map(({ label, value, href, icon }) => {
-        const external = href.startsWith("https:");
+        const external = openExternalInNewTab && href.startsWith("https:");
         const translatedLabel = t(label);
 
         return (
@@ -88,6 +91,34 @@ export function ContactLinks({
         );
       })}
     </ul>
+  );
+}
+
+export function ContactCard({
+  items,
+  openExternalInNewTab = false,
+}: {
+  items?: readonly Contact[];
+  openExternalInNewTab?: boolean;
+}) {
+  const t = useTranslate();
+
+  return (
+    <section
+      className={profileStyles.contactStrip}
+      aria-labelledby="profile-contacts-title"
+    >
+      <h2 className={profileStyles.contactTitle} id="profile-contacts-title">
+        {t("Контакты")}
+      </h2>
+      <address>
+        <ContactLinks
+          variant="card"
+          items={items}
+          openExternalInNewTab={openExternalInNewTab}
+        />
+      </address>
+    </section>
   );
 }
 

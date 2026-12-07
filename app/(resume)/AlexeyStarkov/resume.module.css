@@ -2,7 +2,6 @@
   --ink: #292c30;
   --muted: #555b64;
   --accent: #384655;
-  --accent-hover: #2c3744;
   --line: #dedbd7;
   --paper: #fff;
   --wash: #faf8f6;
@@ -11,6 +10,9 @@
   --section-gap: clamp(40px, 6vw, 80px);
   --header-row-height: 64px;
   --header-background: var(--contact-background);
+  --profile-background: var(--tint);
+  --profile-accent: var(--accent);
+  --profile-accent-hover: #2c3744;
   --company-background: var(--tint);
   --company-accent: var(--accent);
   --contact-background: var(--accent);
@@ -75,123 +77,6 @@
   margin-inline: var(--gutter);
 }
 
-.profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.35fr);
-  gap: 14px;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 3vw, 32px);
-  padding: clamp(18px, 3vw, 36px);
-  border-radius: 16px;
-  background: var(--tint);
-}
-
-.intro h1 {
-  font-size: clamp(24px, 3.7vw, 48px);
-  font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
-}
-
-.role {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: clamp(14px, 1.45vw, 18px);
-  line-height: 1.4;
-}
-
-.resume .download {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 18px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  color: var(--paper);
-  background: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.download svg {
-  flex: none;
-}
-
-.resume .download:hover {
-  background: var(--accent-hover);
-}
-
-.portrait {
-  position: relative;
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  width: clamp(112px, 14vw, 192px);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--line);
-  color: var(--accent);
-  font-size: 36px;
-  font-weight: 700;
-}
-
-.portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.contactStrip {
-  display: grid;
-  align-content: center;
-  padding-block: clamp(16px, 2.3vw, 26px);
-  padding-inline: clamp(16px, 2.3vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--paper);
-}
-
-.contactStrip h2 {
-  margin-bottom: 10px;
-  font-size: 16px;
-}
-
-.contactStrip address {
-  font-style: normal;
-}
-
-.contactStrip ul {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contactStrip a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  color: var(--accent);
-  font-size: 14px;
-  text-underline-offset: 3px;
-}
-
-.contactStrip a svg {
-  flex: none;
-}
-
 .content > section + section {
   margin-block-start: var(--section-gap);
 }
@@ -217,8 +102,7 @@
   margin-block-start: 16px;
 }
 
-.project,
-.facts > section {
+.project {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
@@ -321,83 +205,8 @@
   font-weight: 600;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.facts > section {
-  padding: clamp(16px, 2.3vw, 24px);
-}
-
-.facts h2 {
-  margin-bottom: 12px;
-  font-size: 19px;
-  line-height: 1.25;
-}
-
-.facts dl > div {
-  padding-block: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.facts dt {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.facts dd {
-  margin-top: 2px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-@media (width >= 840px) {
-  .facts dl > div {
-    display: grid;
-    grid-template-columns: minmax(112px, 0.6fr) minmax(0, 1fr);
-    align-items: baseline;
-    column-gap: 16px;
-  }
-
-  .facts dd {
-    margin-top: 0;
-  }
-}
-
-@media (width < 840px) {
-  .profile {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contactStrip ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 16px;
-  }
-}
-
 @media (width < 520px) {
-  .contactStrip ul,
-  .facts,
   .entries li {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .portrait {
-    width: clamp(90px, 22vw, 112px);
-    font-size: 26px;
-  }
-
-  .hero h1 {
-    font-size: clamp(20px, 5.3vw, 26px);
-  }
-
-  .hero {
-    align-items: start;
-  }
-
-  .resume .download {
-    margin-top: 14px;
   }
 }

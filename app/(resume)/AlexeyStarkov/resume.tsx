@@ -1,14 +1,15 @@
-import { Image } from "@mantine/core";
-import { IconChevronDown, IconDownload } from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import type { Locale } from "i18n/locales";
 import { getTranslator } from "i18n/messages";
 import { CompanyCard } from "../GregorStarkov2/company";
-import { ContactIcon, Contacts } from "../GregorStarkov2/contacts";
+import { Contacts } from "../GregorStarkov2/contacts";
 import { EducationItem } from "../GregorStarkov2/educationCard";
 import { FeedbackCard } from "../GregorStarkov2/feedback";
 import { Navigation } from "../GregorStarkov2/navigation";
 import sharedStyles from "../GregorStarkov2/resume.module.css";
 import { SkillGrid } from "../GregorStarkov2/skillGrid";
+import { ProfileFacts } from "../profileFacts";
+import { ProfileHeader } from "../profileHeader";
 import { ProjectTechnologies } from "../projectTechnologies";
 import {
   alexeyName,
@@ -58,74 +59,25 @@ export function Resume({ locale }: { locale: Locale }) {
 
       <main id="main" tabIndex={-1}>
         <div className={styles.layout}>
-          <div className={styles.profile}>
-            <section
-              className={styles.hero}
-              id="introduce"
-              aria-labelledby="name"
-            >
-              <div className={styles.portrait}>
-                {alexeyPortrait.src ? (
-                  <Image src={alexeyPortrait.src} alt={name} />
-                ) : (
-                  <span aria-hidden="true">
-                    {alexeyPortrait.initials[locale]}
-                  </span>
-                )}
-              </div>
-              <div className={styles.intro}>
-                <h1 id="name">{name}</h1>
-                <p className={styles.role}>
-                  {role}
-                  <br />
-                  {alexeyStack}
-                </p>
-                <a
-                  className={styles.download}
-                  href={alexeyPdf[locale]}
-                  title={t("Скачать резюме (PDF)")}
-                  download
-                >
-                  <IconDownload size={18} aria-hidden="true" />
-                  {t("Скачать PDF")}
-                </a>
-              </div>
-            </section>
-            <section
-              className={styles.contactStrip}
-              aria-labelledby="profile-contacts-title"
-            >
-              <h2 id="profile-contacts-title">{t("Контакты")}</h2>
-              <address>
-                <ul>
-                  {contacts.map(({ label, value, href, icon }) => (
-                    <li key={href}>
-                      <a href={href} aria-label={`${t(label)}: ${value}`}>
-                        <ContactIcon icon={icon} />
-                        <span>{value}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </address>
-            </section>
-          </div>
+          <section
+            className={styles.profile}
+            id="introduce"
+            aria-labelledby="name"
+          >
+            <ProfileHeader
+              name={name}
+              role={role}
+              stack={alexeyStack}
+              portrait={{
+                src: alexeyPortrait.src,
+                initials: alexeyPortrait.initials[locale],
+              }}
+              pdfHref={alexeyPdf[locale]}
+              contacts={contacts}
+            />
+          </section>
 
-          <aside className={styles.facts}>
-            {facts.map(({ title, rows }) => (
-              <section key={title}>
-                <h2>{title}</h2>
-                <dl>
-                  {rows.map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ))}
-          </aside>
+          <ProfileFacts className={styles.facts} groups={facts} />
 
           <div className={styles.content}>
             <section id="experience" aria-labelledby="experience-title">

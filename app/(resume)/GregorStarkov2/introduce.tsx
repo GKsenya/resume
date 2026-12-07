@@ -3,10 +3,9 @@
 import { formatResumePeriod } from "i18n/period";
 import { useResumeLocale, useTranslate } from "i18n/provider";
 
-import { Image } from "@mantine/core";
-import { IconDownload } from "@tabler/icons-react";
-import { ContactLinks } from "./contacts";
 import { getPeriod } from "utils";
+import { ProfileFacts } from "../profileFacts";
+import { ProfileHeader } from "../profileHeader";
 import styles from "./resume.module.css";
 
 const resumePdfByLocale = {
@@ -21,7 +20,7 @@ export function Introduce() {
   const factGroups = [
     {
       title: t("Личные данные"),
-      items: [
+      rows: [
         [t("Дата рождения"), t("02 мая 1996 ({age})", { age })],
         [t("Гражданство"), t("Российская Федерация")],
         [t("Место проживания"), t("Россия, г. Иркутск")],
@@ -29,13 +28,13 @@ export function Introduce() {
     },
     {
       title: t("Условия работы"),
-      items: [
+      rows: [
         [t("Занятость"), t("Полная")],
         [t("Тип занятости"), t("Удаленная работа")],
         [t("Готовность к переезду"), t("Новосибирск")],
       ],
     },
-  ];
+  ] as const;
 
   return (
     <section
@@ -44,50 +43,24 @@ export function Introduce() {
       tabIndex={-1}
       className={styles.introduce}
     >
-      <div className={styles.hero}>
-        <div className={`${styles.container} ${styles.heroLayout}`}>
-          <div className={styles.profile}>
-            <Image
-              className={styles.portrait}
-              src="/portraits/georgiy-studio.webp"
-              alt={t("Георгий Старков")}
-              width={1145}
-              height={1374}
-            />
-            <div className={styles.profileDetails}>
-              <p className={styles.specialty}>{t("iOS-разработчик")}</p>
-              <h1 id="name">{t("Георгий Алексеевич\nСтарков")}</h1>
-              <a
-                className={styles.download}
-                href={resumePdfByLocale[locale]}
-                download
-                title={t("Скачать резюме (PDF)")}
-              >
-                <IconDownload size={20} aria-hidden="true" />
-                {t("Скачать PDF")}
-              </a>
-            </div>
-          </div>
-          <div className={styles.heroActions}>
-            <ContactLinks />
-          </div>
-        </div>
+      <div className={styles.container}>
+        <ProfileHeader
+          name={t("Старков Георгий Алексеевич")}
+          role={t("iOS-разработчик")}
+          portrait={{
+            src: "/portraits/georgiy-studio.webp",
+            alt: t("Георгий Старков"),
+            width: 1145,
+            height: 1374,
+          }}
+          pdfHref={resumePdfByLocale[locale]}
+          externalContactsInNewTab
+        />
       </div>
-      <div className={`${styles.container} ${styles.factsWrap}`}>
-        {factGroups.map(({ title, items }) => (
-          <div className={styles.factsCard} key={title}>
-            <h2>{title}</h2>
-            <dl className={styles.facts}>
-              {items.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
+      <ProfileFacts
+        className={`${styles.container} ${styles.factsWrap}`}
+        groups={factGroups}
+      />
     </section>
   );
 }
